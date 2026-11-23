@@ -245,6 +245,7 @@ export const Navbar = () => {
               </div>
             </div>
 
+            <Link to="/bons-plans" className="nav-link-item" style={{ textDecoration: 'none' }} onClick={() => setIsMobileMenuOpen(false)}>Bons plans</Link>
             <Link to="/contact" className="nav-link-item" style={{ textDecoration: 'none' }}>Contact</Link>
           </div>
         </div>

@@ -12,6 +12,7 @@ import RegisterPage from './pages/RegisterPage'
 import MonEspacePage from './pages/MonEspacePage'
 import FavoritesPage from './pages/FavoritesPage'
 import ContactPage from './pages/ContactPage'
+import BonsPlansPage from './pages/BonsPlansPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import ChangePasswordPage from './pages/ChangePasswordPage'
@@ -93,6 +94,7 @@ function App() {
             <Route path="/produits" element={<ProductsListPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/bons-plans" element={<BonsPlansPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
