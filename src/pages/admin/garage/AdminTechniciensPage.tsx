@@ -69,6 +69,11 @@ const AdminTechniciensPage = () => {
     } catch (error) { console.error(error); }
   };
 
+  const search = searchTerm.trim().toLowerCase();
+  const filteredTechs = techniciens.filter(t =>
+    [t.nom, t.prenom, t.specialite].some(v => (v ?? '').toLowerCase().includes(search))
+  );
+
   return (
     <div className="admin-page">
       <div className="page-header-actions" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '24px' }}>

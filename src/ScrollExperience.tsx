@@ -14,7 +14,7 @@ interface ScrollExperienceProps {
 
 const CameraRig = ({ setSection }: { setSection: (s: number) => void }) => {
   const { camera } = useThree()
-  const groupRef = useRef<any>()
+  const groupRef = useRef<any>(null)
 
   useLayoutEffect(() => {
     // Timeline de reconstruction DIWA ELITE

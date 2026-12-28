@@ -38,7 +38,7 @@ export default function ReceptionDashboard() {
   const [clientSearch, setClientSearch] = useState('')
   const [selectedClient, setSelectedClient] = useState<any>(null)
   const [newClientData, setNewClientData] = useState({ prenom: '', nom: '', email: '', telephone: '' })
-  const [directVehiculeData, setDirectVehiculeData] = useState({ immat: '', chassis: '', marque: '', modele: '', probleme: '' })
+  const [directVehiculeData, setDirectVehiculeData] = useState({ immat: '', chassis: '', marque: '', modele: '', probleme: '', categorie: 'Entretien & Vidange' })
   const [showAssignModal, setShowAssignModal] = useState(false)
   const [targetTechId, setTargetTechId] = useState('')
   const [showLivraisonModal, setShowLivraisonModal] = useState(false)

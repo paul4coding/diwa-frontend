@@ -86,7 +86,7 @@ const AdminVehiculeDetail: React.FC<AdminVehiculeDetailProps> = ({ vehicule, onC
                   <Canvas shadows dpr={[1, 2]}>
                     <PerspectiveCamera makeDefault position={[0, 1, 5]} fov={35} />
                     <Suspense fallback={null}>
-                      <Stage environment="city" intensity={0.6} contactShadow={{ opacity: 0.7, blur: 2 }}>
+                      <Stage environment="city" intensity={0.6} shadows={{ type: 'contact', opacity: 0.7, blur: 2 }}>
                          <Model url={getImageUrl(vehicule.fichierGlb)} color={selectedColor} />
                       </Stage>
                     </Suspense>

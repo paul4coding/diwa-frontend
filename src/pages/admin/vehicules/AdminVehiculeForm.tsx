@@ -177,7 +177,7 @@ const AdminVehiculeForm: React.FC<AdminVehiculeFormProps> = ({ vehicule, onClose
 
   const removeColorObj = (index: number) => {
     setFormData(prev => {
-        const newCouleurs = prev.couleursDispo.filter((_, i) => i !== index);
+        const newCouleurs = prev.couleursDispo.filter((_: string, i: number) => i !== index);
         let newImagePrincipale = prev.imagePrincipale;
         if (index === 0) {
             if (newCouleurs.length > 0) {
@@ -294,7 +294,7 @@ const AdminVehiculeForm: React.FC<AdminVehiculeFormProps> = ({ vehicule, onClose
       setFormData(prev => ({
         ...prev,
         // On remplace les images locales par les images serveur
-        imagesGalerie: [...prev.imagesGalerie.filter(img => !img.isLocal), ...uploadedImages]
+        imagesGalerie: [...prev.imagesGalerie.filter((img: any) => !img.isLocal), ...uploadedImages]
       }));
     } finally {
       setUploading(prev => ({ ...prev, gallery: false }));
@@ -348,14 +348,14 @@ const AdminVehiculeForm: React.FC<AdminVehiculeFormProps> = ({ vehicule, onClose
   const removeGalleryImage = (index: number) => {
     setFormData(prev => ({
       ...prev,
-      imagesGalerie: prev.imagesGalerie.filter((_, i) => i !== index)
+      imagesGalerie: prev.imagesGalerie.filter((_: any, i: number) => i !== index)
     }));
   };
 
   const updateGalleryImageVue = (index: number, vue: string) => {
     setFormData(prev => ({
       ...prev,
-      imagesGalerie: prev.imagesGalerie.map((img, i) => i === index ? { ...img, vue } : img)
+      imagesGalerie: prev.imagesGalerie.map((img: any, i: number) => i === index ? { ...img, vue } : img)
     }));
   };
 
@@ -533,7 +533,7 @@ const AdminVehiculeForm: React.FC<AdminVehiculeFormProps> = ({ vehicule, onClose
                         </div>
                         
                         <div className="colors-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '15px', marginTop: '15px' }}>
-                          {formData.couleursDispo.map((colorStr, i) => {
+                          {formData.couleursDispo.map((colorStr: string, i: number) => {
                              let colorObj = { hex: colorStr, name: 'Inconnu', image: '' };
                              try { colorObj = JSON.parse(colorStr); } catch(e) {}
                              
@@ -644,7 +644,7 @@ const AdminVehiculeForm: React.FC<AdminVehiculeFormProps> = ({ vehicule, onClose
                         </div>
                         
                         <div className="gallery-grid">
-                          {formData.imagesGalerie.map((img, index) => (
+                          {formData.imagesGalerie.map((img: any, index: number) => (
                             <div key={index} className="gallery-item">
                                <img src={img.url.startsWith('blob:') ? img.url : getImageUrl(img.url)} alt={`Gallery ${index}`} />
                                <div className="gallery-item-overlay">

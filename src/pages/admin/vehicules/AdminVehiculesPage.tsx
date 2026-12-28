@@ -39,6 +39,7 @@ interface Vehicule {
   prixBase: number;
   stock: number;
   fichierGlb: string;
+  dossier360?: string;
   imagePrincipale: string;
   actif: boolean;
 }

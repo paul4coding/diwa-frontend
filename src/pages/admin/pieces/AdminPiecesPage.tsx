@@ -70,7 +70,7 @@ const AdminPiecesPage = () => {
     const rows = filteredPieces.map(p => [
       p.reference,
       p.nom,
-      p.categorie?.libelle || 'N/A',
+      p.categorieLibelle || 'N/A',
       p.prixUnitaire,
       p.quantiteStock
     ]);

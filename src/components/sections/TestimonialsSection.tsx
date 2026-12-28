@@ -116,7 +116,7 @@ export const TestimonialsSection = () => {
 
         {/* DOTS NAVIGATION */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginTop: '60px' }}>
-          {reviews.map((_, idx) => (
+          {reviews.map((_: unknown, idx: number) => (
             <div
               key={idx}
               onClick={() => setActiveIndex(idx)}

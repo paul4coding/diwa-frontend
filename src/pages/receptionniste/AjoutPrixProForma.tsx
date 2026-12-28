@@ -28,8 +28,8 @@ export default function AjoutPrixProForma() {
   const [fraisDiag, setFraisDiag] = useState(0)
   const [fraisRecup, setFraisRecup] = useState(0)
   const [fraisLivraison, setFraisLivraison] = useState(0)
-  const [prices, setPrices] = useState<{ [key: number]: number }>({})
-  const [moPrices, setMoPrices] = useState<{ [key: number]: number }>({})
+  const [prices, setPrices] = useState<{ [key: number]: number | undefined }>({})
+  const [moPrices, setMoPrices] = useState<{ [key: number]: number | undefined }>({})
 
   const { data: pf, isLoading } = useQuery({
     queryKey: ['proforma-admin', id],

@@ -7,8 +7,10 @@ interface BadgeProps {
   children?: React.ReactNode;
   label?: string; // Gardé pour compatibilité
   brand?: BrandType;
-  variant?: 'brand' | 'success' | 'warning' | 'error' | 'info' | 'primary' | 'outline';
+  variant?: 'brand' | 'success' | 'warning' | 'error' | 'danger' | 'info' | 'primary' | 'neutral' | 'outline';
+  size?: 'sm' | 'md';
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const Badge: React.FC<BadgeProps> = ({ 
@@ -16,13 +18,15 @@ const Badge: React.FC<BadgeProps> = ({
   label, 
   brand, 
   variant = 'brand',
-  className = ''
+  size = 'md',
+  className = '',
+  style
 }) => {
   const baseClass = 'diwa-badge';
   const variantClass = brand ? `diwa-badge--brand-${brand.toLowerCase()}` : `diwa-badge--${variant}`;
 
   return (
-    <span className={`${baseClass} ${variantClass} ${className}`}>
+    <span className={`${baseClass} ${variantClass} ${size === 'sm' ? 'diwa-badge--sm' : ''} ${className}`} style={style}>
       {children || label}
     </span>
   );
