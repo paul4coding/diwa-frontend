@@ -19,11 +19,11 @@ import AdminTechnicienForm from './AdminTechnicienForm';
 interface Technicien {
   id: number;
   nom: string;
-  prenom: string;
-  email: string;
-  tel: string;
+  prenom: string | null;
+  email: string | null;
+  tel: string | null;
   specialite: string;
-  grade: string;
+  grade: string | null;
   actif: boolean;
 }
 
@@ -37,9 +37,11 @@ const AdminTechniciensPage = () => {
   const fetchTechniciens = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/v1/techniciens/all`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/v1/techniciens/all`, {
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+      });
       const result = await response.json();
-      if (result.code === 200) {
+      if (result.statut === 200) {
         setTechniciens(result.data);
       }
     } catch (error) { console.error(error); }
@@ -102,20 +104,20 @@ const AdminTechniciensPage = () => {
              <div style={{ padding: '24px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px' }}>
                    <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--diwa-blue)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '1.25rem' }}>
-                      {tech.nom.charAt(0)}{tech.prenom.charAt(0)}
+                      {tech.nom?.charAt(0)}{tech.prenom?.charAt(0)}
                    </div>
                    <Badge variant={tech.actif ? 'success' : 'neutral'}>{tech.actif ? 'Disponible' : 'Indisponible'}</Badge>
                 </div>
                 
                 <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{tech.prenom} {tech.nom}</h3>
-                <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>{tech.specialite} • {tech.grade}</p>
+                <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase' }}>{[tech.specialite, tech.grade].filter(Boolean).join(' • ')}</p>
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem' }}>
-                      <Mail size={14} color="#94a3b8" /> {tech.email}
+                      <Mail size={14} color="#94a3b8" /> {tech.email || '-'}
                    </div>
                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem' }}>
-                      <Phone size={14} color="#94a3b8" /> {tech.tel}
+                      <Phone size={14} color="#94a3b8" /> {tech.tel || '-'}
                    </div>
                 </div>
                 

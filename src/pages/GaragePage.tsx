@@ -89,13 +89,13 @@ const URGENCY_LEVELS = [
   { id: "TRES_URGENTE", label: "Urgent - Véhicule immobilisé", icon: <AlertOctagon size={28} strokeWidth={1.5} /> }
 ];
 
+const DRAFT_KEY = 'diwa_garage_draft';
+
 const GaragePage = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const [step, setStep] = useState(1);
-  const [services, setServices] = useState<any[]>([]);
   const [creneaux, setCreneaux] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
 
   // Form State
   const [selectedTheme, setSelectedTheme] = useState<any>(null);
@@ -119,21 +119,26 @@ const GaragePage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
+  // Reprend la demande mise de côté avant la connexion (voir handleBooking)
   useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const servRes = await axiosInstance.get('/api/v1/servicesav/all');
-        if (servRes.data.statut === 200) {
-            setServices(servRes.data.data);
-        }
-      } catch (err) {
-        console.error("Erreur services SAV:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchServices();
-  }, []);
+    const saved = sessionStorage.getItem(DRAFT_KEY);
+    if (!saved || !isAuthenticated) return;
+    sessionStorage.removeItem(DRAFT_KEY);
+    try {
+      const draft = JSON.parse(saved);
+      const theme = SAV_CATEGORIES.find(c => c.id === draft.themeId);
+      if (!theme) return;
+      setSelectedTheme(theme);
+      setSelectedDetails(draft.selectedDetails);
+      setUrgency(draft.urgency);
+      setSelectedDate(draft.selectedDate);
+      setSelectedSlot(draft.selectedSlot);
+      setTechnicalInfo(draft.technicalInfo);
+      setStep(4);
+    } catch (err) {
+      console.error("Brouillon de demande illisible:", err);
+    }
+  }, [isAuthenticated]);
 
   const fetchSlotsForDate = async (date: string) => {
     try {
@@ -165,6 +170,14 @@ const GaragePage = () => {
 
   const handleBooking = async () => {
     if (!selectedSlot || !selectedTheme) return;
+    if (!isAuthenticated) {
+      // Un compte est nécessaire pour envoyer : on garde la saisie, puis on revient ici
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        themeId: selectedTheme.id, selectedDetails, urgency, selectedDate, selectedSlot, technicalInfo
+      }));
+      navigate('/login', { state: { from: { pathname: '/garage' } } });
+      return;
+    }
     setIsSubmitting(true);
     try {
       const problemDesc = `Catégorie: ${selectedTheme.label}\nDétails: ${selectedDetails.join(', ')}\nNotes: ${technicalInfo.description}`;
@@ -518,7 +531,7 @@ const GaragePage = () => {
                 <div className="wizard-actions">
                   <Button variant="outline" onClick={() => setStep(3)}><ChevronLeft size={18} /> Retour</Button>
                   <Button variant="primary" onClick={handleBooking} disabled={isSubmitting}>
-                    {isSubmitting ? 'Traitement...' : 'Confirmer le Rendez-vous'}
+                    {isSubmitting ? 'Traitement...' : isAuthenticated ? 'Confirmer le Rendez-vous' : 'Se connecter pour confirmer'}
                   </Button>
                 </div>
               </div>

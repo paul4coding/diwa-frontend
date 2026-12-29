@@ -6,6 +6,7 @@ import { useAuth } from './context/AuthContext'
 import { useCart } from './context/CartContext'
 import AuthFavorisModal from './components/common/AuthFavorisModal'
 import axiosInstance from './utils/axiosInstance'
+import { passerCommande } from './utils/commande'
 import LoadingDots from './components/common/LoadingDots'
 
 export const Navbar = () => {
@@ -20,7 +21,8 @@ export const Navbar = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const { isAuthenticated, user, logout } = useAuth()
-  const { cart, removeFromCart, updateQuantity, itemCount, totalAmount } = useCart()
+  const { cart, removeFromCart, updateQuantity, clearCart, itemCount } = useCart()
+  const [orderStatus, setOrderStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [categories, setCategories] = useState<any[]>([])
   const [notifications, setNotifications] = useState<any[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
@@ -73,6 +75,24 @@ export const Navbar = () => {
     document.addEventListener('mousedown', handleOutsideClick)
     return () => document.removeEventListener('mousedown', handleOutsideClick)
   }, [])
+
+  const handleCheckout = async () => {
+    if (orderStatus === 'sending') return
+    if (!isAuthenticated) {
+      setIsCartOpen(false)
+      navigate('/login', { state: { from: location } })
+      return
+    }
+    setOrderStatus('sending')
+    try {
+      await passerCommande(cart)
+      clearCart()
+      setOrderStatus('done')
+    } catch (error) {
+      console.error('Erreur commande:', error)
+      setOrderStatus('error')
+    }
+  }
 
   const handleFavClick = () => {
     if (!isAuthenticated) {
@@ -269,7 +289,7 @@ export const Navbar = () => {
           </div>
 
           {/* PANIER */}
-          <div onClick={() => setIsCartOpen(true)} style={{ cursor: 'pointer', position: 'relative', opacity: 0.8, padding: '8px' }} title="Mon Panier">
+          <div onClick={() => { setIsCartOpen(true); if (orderStatus !== 'sending') setOrderStatus('idle') }} style={{ cursor: 'pointer', position: 'relative', opacity: 0.8, padding: '8px' }} title="Mon Panier">
             <ShoppingBag size={22} />
             {itemCount > 0 && (
               <span style={{ 
@@ -444,7 +464,11 @@ export const Navbar = () => {
           {cart.length === 0 ? (
             <div style={{ textAlign: 'center', marginTop: '100px' }}>
               <ShoppingBag size={64} style={{ marginBottom: '20px', opacity: 0.3 }} />
-              <p style={{ color: 'var(--text-secondary)' }}>Votre panier est vide.</p>
+              <p style={{ color: 'var(--text-secondary)' }}>
+                {orderStatus === 'done'
+                  ? 'Votre commande a bien été envoyée. Notre équipe vous contactera avec un devis.'
+                  : 'Votre panier est vide.'}
+              </p>
               <button onClick={() => setIsCartOpen(false)} style={{ background: 'var(--staggered-line-color)', color: '#fff', border: 'none', padding: '12px 24px', borderRadius: '8px', fontWeight: 700, marginTop: '20px', cursor: 'pointer' }}>Continuer mes achats</button>
             </div>
           ) : (
@@ -479,8 +503,13 @@ export const Navbar = () => {
               {/* <span style={{ fontWeight: 800, fontSize: '1.2rem', color: 'var(--staggered-line-color)' }}>{totalAmount.toLocaleString()} FCFA</span> */}
               <span style={{ fontWeight: 600, fontSize: '1rem', color: '#64748b' }}>Sur devis</span>
             </div>
-            <button className="checkout-btn" style={{ width: '100%', background: 'var(--staggered-line-color)', color: '#fff', border: 'none', padding: '16px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', transition: '0.3s' }}>
-              Passer la commande
+            {orderStatus === 'error' && (
+              <p role="alert" style={{ color: '#b71c1c', fontSize: '0.85rem', marginBottom: '12px' }}>
+                La commande n'a pas pu être envoyée. Veuillez réessayer.
+              </p>
+            )}
+            <button className="checkout-btn" onClick={handleCheckout} disabled={orderStatus === 'sending'} style={{ width: '100%', background: 'var(--staggered-line-color)', color: '#fff', border: 'none', padding: '16px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', transition: '0.3s' }}>
+              {orderStatus === 'sending' ? 'Envoi en cours...' : isAuthenticated ? 'Passer la commande' : 'Se connecter pour commander'}
             </button>
           </div>
         )}

@@ -19,10 +19,11 @@ const getImageUrl = (path: string | null) => {
 const FavoritesPage = () => {
     const [favorites, setFavorites] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, loading: authLoading } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
+        if (authLoading) return; // session pas encore restaurée
         if (!isAuthenticated) {
             navigate('/login');
             return;
@@ -41,7 +42,7 @@ const FavoritesPage = () => {
             }
         };
         fetchFavorites();
-    }, [isAuthenticated, navigate]);
+    }, [isAuthenticated, authLoading, navigate]);
 
     const handleRemove = async (e: React.MouseEvent, vehicleId: number) => {
         e.preventDefault();
@@ -110,7 +111,7 @@ const FavoritesPage = () => {
                                     />
                                 </button>
                                 
-                                <Link to={`/vehicules/uuid/${vh.uuid}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                                <Link to={`/vehicules/${vh.uuid}`} style={{ textDecoration: 'none', color: 'inherit' }}>
                                     <div className="vehicle-image-container">
                                         <img src={getImageUrl(vh.imagePrincipale)} alt={vh.modele} />
                                         

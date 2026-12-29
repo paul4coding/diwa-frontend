@@ -33,13 +33,15 @@ const AdminPlanningPage = () => {
       end.setDate(start.getDate() + 6);
       
       const [techRes, planRes] = await Promise.all([
-        fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/v1/techniciens/all`).then(r => r.json()),
+        fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/v1/techniciens/all`, {
+          headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+        }).then(r => r.json()),
         fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/garage/planning/global?debut=${formatDate(start)}&fin=${formatDate(end)}`, {
           headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
         }).then(r => r.json())
       ]);
 
-      if (techRes.code === 200) setTechniciens(techRes.data);
+      if (techRes.statut === 200) setTechniciens(techRes.data);
       
       // Merge RDV, Interventions and Visites Experts into a single event list
       const allEvents: any[] = [];

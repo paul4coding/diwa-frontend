@@ -31,7 +31,7 @@ const AdminCommandesPage = () => {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
       const result = await resp.json();
-      if (result.code === 200) setOrders(result.data);
+      if (result.statut === 200) setOrders(result.data);
     } catch (err) { console.error(err); }
     finally { setLoading(false); }
   };
@@ -62,7 +62,7 @@ const AdminCommandesPage = () => {
 
   const filteredOrders = orders.filter(o => {
     const matchStatus = filterStatus === 'all' || o.statut === filterStatus;
-    const matchSearch = o.id.toString().includes(searchTerm) || (o.user?.nom || '').toLowerCase().includes(searchTerm.toLowerCase());
+    const matchSearch = o.id.toString().includes(searchTerm) || (o.clientNom || '').toLowerCase().includes(searchTerm.toLowerCase());
     return matchStatus && matchSearch;
   });
 
@@ -122,12 +122,16 @@ const AdminCommandesPage = () => {
                    <td style={{ padding: '16px' }}>
                       <div style={{ fontWeight: 600 }}>#{order.id}</div>
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{new Date(order.dateCommande).toLocaleDateString()}</div>
+                      {order.lignes?.map((l: any) => (
+                        <div key={l.id} style={{ fontSize: '0.8rem', marginTop: '4px' }}>{l.quantite} × {l.libelleArticle || 'Article supprimé'}</div>
+                      ))}
                    </td>
                    <td style={{ padding: '16px' }}>
-                      <div style={{ fontWeight: 500 }}>{order.user?.nom || 'Client Anonyme'}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{order.user?.email || '-'}</div>
+                      <div style={{ fontWeight: 500 }}>{order.clientNom || 'Client Anonyme'}</div>
+                      <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{order.clientEmail || '-'}</div>
+                      {order.clientTelephone && <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{order.clientTelephone}</div>}
                    </td>
-                   <td style={{ padding: '16px', fontWeight: 700 }}>{order.prixTotalTTC.toLocaleString()} FCFA</td>
+                   <td style={{ padding: '16px', fontWeight: 700 }}>{(order.prixTotalTTC ?? 0).toLocaleString()} FCFA</td>
                    <td style={{ padding: '16px' }}>{getStatusBadge(order.statut)}</td>
                    <td style={{ padding: '16px' }}>
                       <div style={{ display: 'flex', gap: '8px' }}>
