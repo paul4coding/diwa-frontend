@@ -138,7 +138,6 @@ const AdminCommandesPage = () => {
                          {order.statut === 'PAYE' && <Button size="sm" variant="outline" icon={<Package size={14}/>} onClick={() => handleStatusChange(order.id, 'EN_PREPARATION')}>Préparer</Button>}
                          {order.statut === 'EN_PREPARATION' && <Button size="sm" variant="outline" icon={<Truck size={14}/>} onClick={() => handleStatusChange(order.id, 'LIVRE')}>Livrer</Button>}
                          {order.statut !== 'LIVRE' && order.statut !== 'ANNULE' && <Button size="sm" variant="outline" icon={<XCircle size={14}/>} onClick={() => handleStatusChange(order.id, 'ANNULE')}/>}
-                         <Button size="sm" variant="outline" icon={<Eye size={14}/>}/>
                       </div>
                    </td>
                 </tr>

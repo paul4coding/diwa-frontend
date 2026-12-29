@@ -7,7 +7,6 @@ import {
     ChevronDown,
     X,
     ShoppingCart,
-    Heart,
     Eye,
     Plus,
     Minus,
@@ -100,7 +99,7 @@ const ProductsListPage = () => {
                 tag="Pièces & Accessoires"
                 titleWords={['Notre', 'Boutique']}
                 subtitle="Pièces détachées officielles pour vos véhicules MG, Isuzu, Chevrolet et BAIC."
-                bgImage="/paralaxForShop.png"
+                bgImage="/paralaxForShop.webp"
                 height="55vh"
             />
 
@@ -349,9 +348,6 @@ const ProductsListPage = () => {
                                                 </button>
                                                 <button className="shop-action-btn main" onClick={() => addToCart(piece)} title="Ajouter au panier">
                                                     <ShoppingCart size={17} />
-                                                </button>
-                                                <button className="shop-action-btn" title="Favoris">
-                                                    <Heart size={17} />
                                                 </button>
                                             </div>
                                         </div>

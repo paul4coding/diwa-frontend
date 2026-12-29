@@ -10,7 +10,7 @@ import PageHero from '../components/common/PageHero';
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8181';
 
 const getImageUrl = (path: string | null) => {
-    if (!path) return '/placeholder-car.jpg';
+    if (!path) return '/placeholder-car.svg';
     if (path.startsWith('http')) return path;
     const cleanPath = path.replace(/^\//, '');
     return `${BASE_URL}/uploads/${cleanPath}`;

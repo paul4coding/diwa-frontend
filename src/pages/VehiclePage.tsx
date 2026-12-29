@@ -217,9 +217,24 @@ const VehiclePage = () => {
     if (loading) return <div className="loader-full"><LoadingDots /></div>;
     if (!vehicle) return <div className="error-full">Modèle non disponible.</div>;
 
+    const handleShare = async () => {
+        const url = `${window.location.origin}/vehicules/${vehicle.uuid}`;
+        try {
+            if (navigator.share) {
+                await navigator.share({ title: `${vehicle.marque} ${vehicle.modele}`, url });
+            } else {
+                await navigator.clipboard.writeText(url);
+                alert('Lien copié.');
+            }
+        } catch (err: any) {
+            if (err?.name !== 'AbortError') prompt('Copiez ce lien :', url);
+        }
+    };
+
+    // Seuls certains véhicules ont une vue 360° ; les autres affichent leur photo
     const imagesPath360 = vehicle.dossier360
         ? `${BASE_URL}/uploads/assets/360/${vehicle.dossier360.replace(/^\//, '')}/`
-        : `/assets/360/bj80/bj80_`;
+        : null;
 
 
 
@@ -243,7 +258,7 @@ const VehiclePage = () => {
                             <button className={`btn-icon ${isLiked ? 'active' : ''}`} onClick={handleToggleLike}>
                                 <Heart size={20} fill={isLiked ? '#ff3b30' : 'none'} color={isLiked ? '#ff3b30' : '#000'} />
                             </button>
-                            <button className="btn-icon"><Share2 size={20} /></button>
+                            <button className="btn-icon" title="Partager" onClick={handleShare}><Share2 size={20} /></button>
                         </div>
                     </div>
 
@@ -258,7 +273,7 @@ const VehiclePage = () => {
                         <div className="visualizer-wrapper">
                             <div className="studio-background"></div>
                             <div className="viewer-container">
-                                {activeView === '360' ? (
+                                {activeView === '360' && imagesPath360 ? (
                                     <Vehicle360Viewer
                                         imagePath={imagesPath360}
                                         totalFrames={23}
@@ -288,20 +303,20 @@ const VehiclePage = () => {
                                     </div>
                                 ) : (
                                     <div className="gallery-main-view">
-                                        <img src={getImageUrl(activeView)} alt="Vehicle Detail" />
+                                        <img src={getImageUrl(vehicle.imagePrincipale) || '/placeholder-car.svg'} alt={vehicle.modele} />
                                     </div>
                                 )}
                             </div>
 
                             {/* BARRE DE VIGNETTES (THUMBNAILS) */}
-                            <div className="view-selector-bar">
-                                <div
+                            {(imagesPath360 || parsedColors.length > 0) && <div className="view-selector-bar">
+                                {imagesPath360 && <div
                                     className={`thumb-item ${activeView === '360' ? 'active' : ''}`}
                                     onClick={() => setActiveView('360')}
                                 >
                                     <div className="thumb-icon-360">360°</div>
                                     <span>Extérieur</span>
-                                </div>
+                                </div>}
 
                                 {parsedColors.length > 0 && (
                                     <div
@@ -313,7 +328,7 @@ const VehiclePage = () => {
                                     </div>
                                 )}
 
-                            </div>
+                            </div>}
 
                             {/* SELECTEUR DE COULEURS */}
                             {parsedColors.length > 0 && (
@@ -390,7 +405,7 @@ const VehiclePage = () => {
                                         </a>
                                     )}
                                     <button className="btn-config-outline" onClick={() => navigate(`/vehicules/${vehicle.uuid}/configuration`)}>Configurez votre véhicule</button>
-                                    <button className="btn-reserve-blue">Trouvez un véhicule neuf en stock</button>
+                                    <button className="btn-reserve-blue" onClick={() => navigate(`/vehicules?brand=${vehicle.marque}`)}>Trouvez un véhicule neuf en stock</button>
                                 </div>
                             </div>
                         </div>
@@ -546,7 +561,7 @@ const VehiclePage = () => {
                                             <span className="spec-unit">Nm</span>
                                         </div>
                                     </div>
-                                    <div className="moteur-transmission">{m.transmission || 'Automatique'}</div>
+                                    {m.type && <div className="moteur-transmission">{m.type}</div>}
                                     <div className="moteur-prix">Prix sur demande</div>
                                 </div>
                             ))}
@@ -802,7 +817,7 @@ const VehiclePage = () => {
                 }
                 .btn-back, .btn-icon {
                     width: 45px; height: 45px; border-radius: 50%;
-                    background: rgba(255,255,255,0.8); border: 1px solid #eee;
+                    background: rgba(255,255,255,0.8); border: 1px solid #eee; color: #1a1a1a;
                     display: flex; align-items: center; justify-content: center;
                     cursor: pointer; transition: all 0.3s;
                 }
@@ -1011,7 +1026,7 @@ const VehiclePage = () => {
 
                 /* ── PANNEAU MOTORISATIONS — image de fond + glassmorphism ── */
                 .moteur-panel-bg {
-                    background-image: url('/assets/moteur.png');
+                    background-image: url('/assets/moteur.webp');
                     background-size: cover;
                     background-position: center right;
                 }

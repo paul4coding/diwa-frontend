@@ -65,6 +65,23 @@ const AdminPiecesPage = () => {
     } catch (error) { console.error(error); }
   };
 
+  const handleAdjustStock = async (piece: Piece) => {
+    const input = window.prompt(`Nouvelle quantité en stock pour ${piece.nom} :`, String(piece.quantiteStock));
+    if (input === null) return;
+    const quantity = Number(input);
+    if (!input.trim() || !Number.isInteger(quantity) || quantity < 0) {
+      alert('Entrez un nombre entier positif.');
+      return;
+    }
+    try {
+      await axiosInstance.put(`/api/v1/pieces-detachees/stock/${piece.id}`, { delta: quantity - piece.quantiteStock });
+      fetchData();
+    } catch (error) {
+      console.error(error);
+      alert("Le stock n'a pas pu être modifié.");
+    }
+  };
+
   const exportCSV = () => {
     const headers = ['Référence', 'Nom', 'Catégorie', 'Prix', 'Stock'];
     const rows = filteredPieces.map(p => [
@@ -185,7 +202,7 @@ const AdminPiecesPage = () => {
                   </td>
                   <td style={{ padding: '16px 24px', textAlign: 'right' }}>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '4px' }}>
-                      <button className="icon-btn" title="Ajuster Stock"><History size={16} /></button>
+                      <button className="icon-btn" title="Ajuster Stock" onClick={() => handleAdjustStock(p)}><History size={16} /></button>
                       <button className="icon-btn" onClick={() => { setSelectedPiece(p); setIsFormOpen(true); }}><Edit3 size={16} /></button>
                       <button className="icon-btn text-red" onClick={() => handleDelete(p.id)}><Trash2 size={16} /></button>
                     </div>

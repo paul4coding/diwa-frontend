@@ -10,7 +10,7 @@ import TestimonialsSection from '../components/sections/TestimonialsSection'
 import FloatingContact from '../components/common/FloatingContact'
 import { ScrollExperience } from '../ScrollExperience'
 import axiosInstance from '../utils/axiosInstance'
-import { ArrowRight, ChevronLeft, ChevronRight, Gauge, Zap, Cog } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Zap, Fuel, Calendar } from 'lucide-react'
 import { motion } from 'framer-motion'
 import ScrollReveal from '../components/common/ScrollReveal'
 import gsap from 'gsap'
@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger)
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8181';
 
 const getImageUrl = (path: string | null) => {
-  if (!path) return '/placeholder-car.jpg';
+  if (!path) return '/placeholder-car.svg';
   if (path.startsWith('http')) return path;
   if (path.startsWith('/')) return path; // Asset local (public/)
   return `${BASE_URL}/uploads/${path}`;
@@ -36,8 +36,8 @@ const HeroSlider = () => {
   const SLIDE_DURATION = 7000
 
   const defaultSlides = [
-    { id: 1, image: '/MGRX8.png', title: "MG RX8", subtitle: "Dominez la Route", desc: "L'élégance SUV et la puissance réunies.", tag: "SUV Premium" },
-    { id: 2, image: '/chevrolet.png', title: "Chevrolet", subtitle: "Equinox", desc: "Confort urbain et technologie avancée.", tag: "Crossover" }
+    { id: 1, image: '/MGRX8.webp', title: "MG RX8", subtitle: "Dominez la Route", desc: "L'élégance SUV et la puissance réunies.", tag: "SUV Premium" },
+    { id: 2, image: '/chevrolet.webp', title: "Chevrolet", subtitle: "Equinox", desc: "Confort urbain et technologie avancée.", tag: "Crossover" }
   ]
 
   const slides = (cmsData.hero && cmsData.hero.length > 0 ? cmsData.hero : defaultSlides)
@@ -152,8 +152,12 @@ const HeroSlider = () => {
   )
 }
 
+const latest = (vehicles: any[]) => [...vehicles].sort((a, b) => b.id - a.id).slice(0, 5)
+
 const Home = () => {
   const [vehicles, setVehicles] = useState<any[]>([])
+  // Première motorisation de chaque véhicule affiché, par id
+  const [engines, setEngines] = useState<Record<number, any>>({})
   const arrivalsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -161,7 +165,13 @@ const Home = () => {
       try {
         const response = await axiosInstance.get('/api/v1/vehicules/all')
         if (response.data.statut === 200) {
-          setVehicles(response.data.data)
+          const list = response.data.data
+          setVehicles(list)
+          const entries = await Promise.all(latest(list).map(async (v) => {
+            const res = await axiosInstance.get(`/api/v1/motorisations/vehicule/${v.id}`).catch(() => null)
+            return [v.id, res?.data?.data?.[0]]
+          }))
+          setEngines(Object.fromEntries(entries))
         }
       } catch (err) {
         console.error("Erreur chargement véhicules:", err)
@@ -170,11 +180,7 @@ const Home = () => {
     fetchVehicles()
   }, [])
 
-  const newArrivals = [...vehicles].sort((a, b) => b.id - a.id).slice(0, 5)
-  const finalModelUrl = vehicles.find(v => v.fichierGlb)?.fichierGlb
-    ? (vehicles.find(v => v.fichierGlb).fichierGlb.startsWith('http') ? vehicles.find(v => v.fichierGlb).fichierGlb : `${BASE_URL}/uploads/${vehicles.find(v => v.fichierGlb).fichierGlb.replace(/^\//, '')}`)
-    : `${BASE_URL}/uploads/vehicules/5c1cb55e-0e77-48a5-b4db-dfe26286d495.glb`;
-
+  const newArrivals = latest(vehicles)
   return (
     <div style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)', paddingTop: '80px', transition: 'background 0.4s ease, color 0.4s ease' }}>
 
@@ -187,7 +193,7 @@ const Home = () => {
       {/* TRANSITION CAR (INTERSECTION) */}
       <div style={{ position: 'relative', height: '0', zIndex: 50, display: 'flex', justifyContent: 'center' }}>
         <motion.img
-          src="/MG5.png"
+          src="/MG5.webp"
           alt="MG5 Transition"
           initial={{ opacity: 0, x: -150 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -196,7 +202,7 @@ const Home = () => {
           style={{
             position: 'absolute',
             top: '-120px',
-            width: '450px',
+            width: 'min(450px, 90vw)',
             height: 'auto'
           }}
         />
@@ -290,9 +296,9 @@ const Home = () => {
                 {/* Hover-only specs + CTA */}
                 <div className="ngc-hover-content">
                   <div className="ngc-specs">
-                    <div className="ngc-spec"><Zap size={12} /><span>180 HP</span></div>
-                    <div className="ngc-spec"><Gauge size={12} /><span>0-100 / 7s</span></div>
-                    <div className="ngc-spec"><Cog size={12} /><span>Auto</span></div>
+                    {engines[vh.id]?.puissance > 0 && <div className="ngc-spec"><Zap size={12} /><span>{engines[vh.id].puissance} ch</span></div>}
+                    {engines[vh.id]?.type && <div className="ngc-spec"><Fuel size={12} /><span>{engines[vh.id].type}</span></div>}
+                    {vh.annee && <div className="ngc-spec"><Calendar size={12} /><span>{vh.annee}</span></div>}
                   </div>
                   <Link to={`/vehicules/${vh.uuid}`} className="ngc-cta">
                     Découvrir <ArrowRight size={13} />

@@ -5,8 +5,6 @@ import Badge from '../../../components/ui/Badge';
 import { 
   Users, 
   Search, 
-  Filter, 
-  MoreVertical, 
   Star, 
   TrendingUp, 
   Phone, 
@@ -20,6 +18,8 @@ const AdminChauffeursPage = () => {
   const [chauffeurs, setChauffeurs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedChauffeur, setSelectedChauffeur] = useState<any>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statutFilter, setStatutFilter] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
   const [newChauffeur, setNewChauffeur] = useState({ prenom: '', nom: '', email: '', telephone: '', password: 'password123' });
 
@@ -38,6 +38,11 @@ const AdminChauffeursPage = () => {
   useEffect(() => {
     fetchChauffeurs();
   }, []);
+
+  const visibleChauffeurs = chauffeurs.filter(c =>
+    (!statutFilter || c.statut === statutFilter) &&
+    `${c.nomComplet ?? ''} ch-${c.id}`.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
 
   const formatDate = (dateStr: string) => {
     if (!dateStr) return null;
@@ -95,10 +100,17 @@ const AdminChauffeursPage = () => {
           <input 
             type="text" 
             placeholder="Rechercher un chauffeur par nom ou matricule..." 
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
             style={{ width: '100%', padding: '12px 12px 12px 40px', borderRadius: '12px', border: '1px solid #e2e8f0', outline: 'none' }}
           />
         </div>
-        <Button variant="outline"><Filter size={18} /> Filtrer</Button>
+        <select value={statutFilter} onChange={e => setStatutFilter(e.target.value)} aria-label="Filtrer par statut" style={{ padding: '0 12px', borderRadius: '12px', border: '1px solid #e2e8f0', background: 'white' }}>
+          <option value="">Tous les statuts</option>
+          <option value="LIBRE">Disponible</option>
+          <option value="ASSIGNE">Assigné</option>
+          <option value="EN_MISSION">En mission</option>
+        </select>
       </div>
 
       {/* Liste détaillée */}
@@ -117,7 +129,7 @@ const AdminChauffeursPage = () => {
             <tbody>
               {loading ? (
                 <tr><td colSpan={5} style={{ padding: '30px', textAlign: 'center' }}>Chargement...</td></tr>
-              ) : chauffeurs.map(c => (
+              ) : visibleChauffeurs.map(c => (
                 <tr key={c.id} style={{ borderBottom: '1px solid #f1f5f9' }} className="table-row-hover">
                   <td style={{ padding: '16px 24px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -145,13 +157,12 @@ const AdminChauffeursPage = () => {
                   <td style={{ padding: '16px 24px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}><Phone size={14} color="#64748b" /> {c.telephone || 'Non renseigné'}</div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}><Mail size={14} color="#64748b" /> {c.email || 'chauffeur@diwa.tg'}</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}><Mail size={14} color="#64748b" /> {c.email || 'Non renseigné'}</div>
                     </div>
                   </td>
                   <td style={{ padding: '16px 24px' }}>
                     <div style={{ display: 'flex', gap: '8px' }}>
                       <Button size="sm" variant="outline" onClick={() => setSelectedChauffeur(c)}>Détails</Button>
-                      <Button size="sm" variant="outline"><MoreVertical size={14} /></Button>
                     </div>
                   </td>
                 </tr>

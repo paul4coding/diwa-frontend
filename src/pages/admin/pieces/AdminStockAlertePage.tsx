@@ -4,6 +4,7 @@ import Badge from '../../../components/ui/Badge';
 import Button from '../../../components/ui/Button';
 import { AlertCircle, ArrowRight, Package, RefreshCw, ShoppingCart } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import jsPDF from 'jspdf';
 import axiosInstance from '../../../utils/axiosInstance';
 
 interface AlertePiece {
@@ -32,6 +33,25 @@ const AdminStockAlertePage = () => {
   };
 
   useEffect(() => { fetchAlertes(); }, []);
+
+  const generateOrderPdf = () => {
+    const pdf = new jsPDF();
+    pdf.setFontSize(16);
+    pdf.text('DIWA Internationale - Bon de commande', 15, 20);
+    pdf.setFontSize(10);
+    pdf.text(`Date : ${new Date().toLocaleDateString('fr-FR')}`, 15, 28);
+    const row = (y: number, cells: string[]) =>
+      [15, 60, 140, 165].forEach((x, i) => pdf.text(cells[i], x, y));
+    let y = 42;
+    row(y, ['Référence', 'Article', 'En stock', 'À commander']);
+    pdf.line(15, y + 2, 195, y + 2);
+    alertes.forEach(piece => {
+      y += 9;
+      if (y > 280) { pdf.addPage(); y = 20; }
+      row(y, [piece.reference.slice(0, 22), piece.nom.slice(0, 42), String(piece.quantiteStock), '................']);
+    });
+    pdf.save(`bon_de_commande_${new Date().toISOString().split('T')[0]}.pdf`);
+  };
 
   return (
     <div className="admin-page">
@@ -99,7 +119,7 @@ const AdminStockAlertePage = () => {
                     </p>
                  </div>
 
-                 <Button variant="outline" fullWidth icon={<ShoppingCart size={18} />}>Générer Bon de Commande</Button>
+                 <Button variant="outline" fullWidth icon={<ShoppingCart size={18} />} onClick={generateOrderPdf} disabled={alertes.length === 0}>Générer Bon de Commande</Button>
               </div>
            </Card>
         </div>

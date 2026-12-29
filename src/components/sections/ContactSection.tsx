@@ -6,7 +6,7 @@ const ContactSection = () => {
     return (
         <section id="contact-section" className="contact-parallax-container">
             {/* TOP PARALLAX HERO (IMAGE 1) */}
-            <div className="parallax-hero" style={{ backgroundImage: 'url("/paralax1.png")' }}>
+            <div className="parallax-hero" style={{ backgroundImage: 'url("/paralax1.webp")' }}>
                 <div className="parallax-overlay">
                     <h1 className="parallax-title">Contact</h1>
                     <div className="parallax-breadcrumbs">Home &gt; Contact</div>
@@ -18,7 +18,7 @@ const ContactSection = () => {
                 <div className="contact-grid">
                     
                     {/* LEFT PART: TEXT + PARALLAX BG (IMAGE 2) */}
-                    <div className="contact-info-parallax" style={{ backgroundImage: 'url("/paralax2.png")' }}>
+                    <div className="contact-info-parallax" style={{ backgroundImage: 'url("/paralax2.webp")' }}>
                         <div className="info-overlay">
                             <div className="info-content">
                                 <span className="small-tag">GET IN TOUCH</span>

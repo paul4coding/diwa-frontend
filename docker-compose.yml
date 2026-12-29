@@ -20,6 +20,8 @@ services:
       args:
         # URL du backend, injectée au moment du build React (Vite)
         VITE_API_URL: ${VITE_API_URL}
+        # Lien de connexion Bon Plan (admin Bon Plan → Sites → Connexion du site)
+        VITE_BONPLAN_URL: ${VITE_BONPLAN_URL:-}
     container_name: diwa-frontend
     restart: unless-stopped
     ports:

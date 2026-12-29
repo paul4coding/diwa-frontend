@@ -11,6 +11,7 @@ import {
   Activity
 } from 'lucide-react';
 import Button from '../../components/ui/Button';
+import jsPDF from 'jspdf';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import axiosInstance from '../../utils/axiosInstance';
@@ -56,6 +57,18 @@ const AdminStatsPage = () => {
     }
   }, [loading]);
 
+  // Le rapport ne reprend que les chiffres venant de la base
+  const downloadReport = () => {
+    const pdf = new jsPDF();
+    pdf.setFontSize(16);
+    pdf.text("DIWA Internationale - Rapport d'activité", 15, 20);
+    pdf.setFontSize(11);
+    pdf.text(`Date : ${new Date().toLocaleDateString('fr-FR')}`, 15, 28);
+    Object.entries(stats?.statusDistribution ?? {}).forEach(([label, value], i) =>
+      pdf.text(`${label} : ${value}`, 15, 44 + i * 9));
+    pdf.save(`rapport_activite_${new Date().toISOString().split('T')[0]}.pdf`);
+  };
+
   if (loading) return <div>Chargement des analyses...</div>;
 
   return (
@@ -65,7 +78,7 @@ const AdminStatsPage = () => {
             <h1>Statistiques Détaillées</h1>
             <p style={{ color: '#64748b' }}>Analyse des performances du catalogue et de l'atelier.</p>
          </div>
-         <Button variant="outline" icon={<Download size={18} />}>Télécharger Rapport PDF</Button>
+         <Button variant="outline" icon={<Download size={18} />} onClick={downloadReport} disabled={!stats}>Télécharger Rapport PDF</Button>
       </header>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', marginBottom: '32px' }}>

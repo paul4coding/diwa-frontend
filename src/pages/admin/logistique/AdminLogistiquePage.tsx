@@ -547,7 +547,7 @@ const AdminLogistiquePage = () => {
                       axiosInstance.put(`/api/v1/creneaux/plages/${editingPlage.id}`, editingPlage).then(() => {
                         setEditingPlage(null);
                         fetchData();
-                      });
+                      }).catch(err => alert(err.response?.data?.description || "La plage n'a pas pu être modifiée."));
                     }}>Enregistrer</Button>
                     <Button variant="outline" onClick={() => setEditingPlage(null)}>Annuler</Button>
                   </div>

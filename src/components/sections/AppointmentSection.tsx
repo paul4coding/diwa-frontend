@@ -12,7 +12,7 @@ export const AppointmentSection = () => {
     title: 'PRENEZ RENDEZ-VOUS',
     desc: "Réservez votre entretien en ligne en quelques clics. Nos experts prennent soin de votre véhicule avec des pièces d'origine et un savoir-faire inégalé.",
     bgImage: '/paralaxPrenezRendezVous.webp',
-    sideImage: '/mechanic.jpg'
+    sideImage: '/mechanic.webp'
   };
 
   const getImageUrl = (path: string) => {

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axiosInstance from '../utils/axiosInstance';
+import { toLightImages } from '../utils/localImages';
 
 interface CMSContextType {
   cmsData: any;
@@ -24,10 +25,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       products: { title: "Pièces & Accessoires", subtitle: "Le meilleur pour votre moteur", bgImage: "" }
     },
     brands: [
-      { name: 'MG', logo: '/assets/brands/MG_Logo.png' },
-      { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.png' },
-      { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.png' },
-      { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.png' }
+      { name: 'MG', logo: '/assets/brands/MG_Logo.webp' },
+      { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.webp' },
+      { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.webp' },
+      { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.webp' }
     ]
   });
   const [loading, setLoading] = useState(true);
@@ -40,7 +41,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const mappedData: any = { ...cmsData };
         rawData.forEach((item: any) => {
           try {
-            mappedData[item.contentKey] = JSON.parse(item.jsonContent);
+            mappedData[item.contentKey] = JSON.parse(toLightImages(item.jsonContent));
           } catch (e) {
             console.error(`Error parsing CMS ${item.contentKey}`, e);
           }

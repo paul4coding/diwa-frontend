@@ -31,7 +31,7 @@ export const ServicesSection = () => {
   const defaultServices = [
     { title: "Véhicules Neufs",  desc: "Découvrez nos modèles MG, ISUZU, CHEVROLET et BAIC.", image: "/hero-1.jpg",  link: "/vehicules" },
     { title: "Configuration",    desc: "Personnalisez votre véhicule en temps réel avec nos options.", image: "/hero-2.avif", link: "/vehicules" },
-    { title: "Garage & SAV",     desc: "Réservez vos entretiens et réparations facilement en ligne.", image: "/sav-bg.jpg", link: "/garage" }
+    { title: "Garage & SAV",     desc: "Réservez vos entretiens et réparations facilement en ligne.", image: "/sav-bg.webp", link: "/garage" }
   ]
 
   const services = cmsData.services && cmsData.services.length > 0

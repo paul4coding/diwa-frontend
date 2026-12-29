@@ -349,14 +349,14 @@ const MonEspacePage = () => {
                 <p style={{ color: '#b71c1c', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '1px' }}>{user?.email}</p>
                 
                 <div className="profile-actions-list">
-                  <button className="action-item active">
+                  <button className="action-item active" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                     <UserIcon size={18} /> <span>Mon Profil</span>
                   </button>
-                  <button className="action-item">
-                    <Car size={18} /> <span>Mes Véhicules</span>
+                  <button className="action-item" onClick={() => document.getElementById('configs-section')?.scrollIntoView({ behavior: 'smooth' })}>
+                    <Car size={18} /> <span>Mes Configurations</span>
                   </button>
-                  <button className="action-item">
-                    <Settings size={18} /> <span>Paramètres</span>
+                  <button className="action-item" onClick={() => navigate('/forgot-password')}>
+                    <Settings size={18} /> <span>Changer mon mot de passe</span>
                   </button>
                   <hr style={{ border: 'none', borderTop: '1px solid #f1f5f9', margin: '10px 0' }} />
                   <button className="action-item logout" onClick={logout}>

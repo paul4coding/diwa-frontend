@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import axiosInstance from '../../utils/axiosInstance'
-import { ChevronLeft, ChevronRight, Eye, ShoppingCart, Heart } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Eye, ShoppingCart } from 'lucide-react'
 import { motion } from 'framer-motion'
 import LoadingDots from '../common/LoadingDots'
+import { useCart } from '../../context/CartContext'
 import { useCMS } from '../../context/CMSContext'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8181';
 
 export const ProductsSection = () => {
   const { cmsData } = useCMS();
-  const prodData = cmsData.products || { title: 'Pièces & Accessoires', subtitle: 'Le meilleur pour votre moteur', bgImage: '/ribbon.png' };
+  const { addToCart } = useCart();
+  const prodData = cmsData.products || { title: 'Pièces & Accessoires', subtitle: 'Le meilleur pour votre moteur', bgImage: '/ribbon.webp' };
 
   const sliderRef = React.useRef<HTMLDivElement>(null)
   const [products, setProducts] = useState<any[]>([])
@@ -43,7 +45,7 @@ export const ProductsSection = () => {
   }
 
   const getImageUrl = (url: string) => {
-    if (!url) return '/placeholder-car.jpg';
+    if (!url) return '/placeholder-car.svg';
     if (url.startsWith('http')) return url;
     if (url.startsWith('/')) return url;
     return `${BASE_URL}/uploads/${url}`;
@@ -116,9 +118,8 @@ export const ProductsSection = () => {
                     
                     {/* OVERLAY AVEC ICONES AU SURVOL */}
                     <div className="product-actions-overlay">
-                      <button className="action-btn"><Eye size={18} /></button>
-                      <button className="action-btn main"><ShoppingCart size={20} /></button>
-                      <button className="action-btn"><Heart size={18} /></button>
+                      <button className="action-btn" title="Voir"><Eye size={18} /></button>
+                      <button className="action-btn main" title="Ajouter au panier" onClick={(e) => { e.preventDefault(); addToCart(prod); }}><ShoppingCart size={20} /></button>
                     </div>
                   </div>
                   <div className="price-tag-red" style={{ background: '#b71c1c', color: '#fff', padding: '6px 12px', borderRadius: '4px', fontWeight: 900, display: 'inline-block', marginBottom: '10px', fontSize: '0.85rem' }}>

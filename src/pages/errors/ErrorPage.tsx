@@ -171,7 +171,7 @@ const ErrorPage: React.FC<ErrorPageProps> = ({ code, overrideConfig }) => {
       {/* ── Atmospheric BG car ── */}
       <div style={{
         position: 'absolute', inset: 0,
-        backgroundImage: 'url(/for.png)',
+        backgroundImage: 'url(/for.webp)',
         backgroundSize: 'cover', backgroundPosition: 'center',
         filter: 'brightness(0.07)', zIndex: 0,
       }} />
@@ -204,7 +204,7 @@ const ErrorPage: React.FC<ErrorPageProps> = ({ code, overrideConfig }) => {
         position: 'absolute', bottom: '-40px', right: '-20px',
         width: 'clamp(440px, 46vw, 720px)',
         height: 'clamp(147px, 15.3vw, 240px)',
-        backgroundImage: 'url(/MGRX8.png)',
+        backgroundImage: 'url(/MGRX8.webp)',
         backgroundSize: '100% auto', backgroundPosition: 'top center', backgroundRepeat: 'no-repeat',
         zIndex: 1, pointerEvents: 'none', opacity: 0.45,
         WebkitMaskImage: [

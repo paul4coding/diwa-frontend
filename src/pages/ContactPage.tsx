@@ -38,7 +38,7 @@ const ContactPage = () => {
                 tag="Contactez-nous"
                 titleWords={['Parlons', 'de', 'votre', 'projet']}
                 subtitle="Notre équipe DIWA est disponible pour répondre à toutes vos questions."
-                bgImage="/paralax1.png"
+                bgImage="/paralax1.webp"
                 height="55vh"
             />
 
@@ -47,7 +47,7 @@ const ContactPage = () => {
                     <div className="contact-grid">
                         
                         {/* LEFT PART: TEXT + PARALLAX BG (IMAGE 2) */}
-                        <div className="contact-info-parallax" style={{ backgroundImage: 'url("/paralax2.png")' }}>
+                        <div className="contact-info-parallax" style={{ backgroundImage: 'url("/paralax2.webp")' }}>
                             <div className="info-overlay">
                                 <div className="info-content">
                                     <span className="small-tag">CONTACTEZ-NOUS</span>

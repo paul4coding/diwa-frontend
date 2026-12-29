@@ -143,7 +143,7 @@ const BonsPlansPage = () => {
         tag={t.heroEyebrow ?? 'Diwa International'}
         titleWords={(t.heroTitle ?? 'Bons Plans & ZenCard').split(/\s+/)}
         subtitle={t.heroText ?? 'Offres spéciales, promotions et avantages exclusifs sélectionnés pour vous.'}
-        bgImage="/paralax1.png"
+        bgImage="/paralax1.webp"
         height="55vh"
       />
 

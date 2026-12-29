@@ -14,7 +14,7 @@ export const SAVSection = () => (
         </Link>
       </div>
       <div style={{ flex: 1, minWidth: '300px' }}>
-        <img src="/sav-bg.jpg" alt="SAV" style={{ width: '100%', borderRadius: '15px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }} />
+        <img src="/sav-bg.webp" alt="SAV" style={{ width: '100%', borderRadius: '15px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }} />
       </div>
     </div>
   </section>

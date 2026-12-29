@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Photo à venir">
+  <rect width="600" height="400" fill="#f1f3f5"/>
+  <g fill="none" stroke="#a3abb4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 240v-38c0-12 8-20 20-22l58-10 42-46c6-7 14-10 23-10h92c10 0 19 4 25 12l36 46 32 8c12 3 20 12 20 24v36h-42M190 240H130M382 240H246"/>
+    <circle cx="218" cy="240" r="28"/><circle cx="408" cy="240" r="28"/>
+    <path d="M250 170h170M330 116v54"/>
+  </g>
+  <text x="300" y="325" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="22" fill="#6b7480">Photo à venir</text>
+</svg>

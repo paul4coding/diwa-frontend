@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 0 50% 0 0; /* only left half */
-  background: url('/for.png') center/cover no-repeat;
+  background: url('/for.webp') center/cover no-repeat;
   filter: brightness(0.3);
   z-index: 0;
 }
@@ -23,7 +23,7 @@
 /* REVERSE LAYOUT (for Register) */
 .auth-container.reverse::before {
   inset: 0 0 0 50%; /* only right half */
-  background: url('/for.png') center/cover no-repeat;
+  background: url('/for.webp') center/cover no-repeat;
 }
 .auth-container.reverse .auth-left-panel {
   grid-column: 2;

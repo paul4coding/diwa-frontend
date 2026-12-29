@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { compressImage } from './compressImage';
 import { API_URL } from './config';
 
 const axiosInstance = axios.create({
@@ -18,6 +19,15 @@ axiosInstance.interceptors.request.use(
     return Promise.reject(error);
   }
 );
+
+// Les photos envoyées depuis l'admin sont allégées avant l'envoi
+axiosInstance.interceptors.request.use(async (config) => {
+  if (config.data instanceof FormData && /\/admin\/media\/\w+\/image$/.test(config.url ?? '')) {
+    const file = config.data.get('file');
+    if (file instanceof File) config.data.set('file', await compressImage(file));
+  }
+  return config;
+});
 
 // Intercepteur pour gérer les erreurs 401 (token expiré)
 axiosInstance.interceptors.response.use(

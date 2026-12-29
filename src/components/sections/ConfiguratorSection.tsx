@@ -27,7 +27,7 @@ export const ConfiguratorSection = () => {
       {/* BACKGROUND NOIR AVEC MOTIF */}
       <div style={{
         backgroundColor: '#0a0a0a',
-        backgroundImage: 'url("/dark-section-bg-image.png")',
+        backgroundImage: 'url("/dark-section-bg-image.webp")',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         borderRadius: '24px',

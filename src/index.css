@@ -113,6 +113,8 @@ html.lenis {
 
 #root {
   width: 100%;
+  /* Les animations latérales ne doivent pas élargir la page sur téléphone */
+  overflow-x: clip;
 }
 
 h1, .serif {
@@ -132,6 +134,11 @@ button {
   color: white;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* La marge intérieure des boutons ne doit pas écraser les icônes */
+button svg {
+  flex-shrink: 0;
 }
 
 button:hover {

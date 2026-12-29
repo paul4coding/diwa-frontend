@@ -93,7 +93,7 @@ const NotAuthorizedPage: React.FC = () => {
       <div style={{
         position: 'absolute',
         inset: 0,
-        backgroundImage: 'url(/for.png)',
+        backgroundImage: 'url(/for.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         filter: 'brightness(0.08)',
@@ -142,7 +142,7 @@ const NotAuthorizedPage: React.FC = () => {
         right: '-20px',
         width: 'clamp(500px, 52vw, 780px)',
         height: 'clamp(167px, 17.3vw, 260px)',
-        backgroundImage: 'url(/MGRX8.png)',
+        backgroundImage: 'url(/MGRX8.webp)',
         backgroundSize: '100% auto',
         backgroundPosition: 'top center',
         backgroundRepeat: 'no-repeat',

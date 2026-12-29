@@ -450,7 +450,7 @@ export const Navbar = () => {
 
       {/* CART DRAWER */}
       <div className={`cart-drawer ${isCartOpen ? 'open' : ''}`} style={{
-        position: 'fixed', top: 0, right: 0, width: '400px', height: '100vh', background: 'var(--bg-primary)',
+        position: 'fixed', top: 0, right: 0, width: 'min(400px, 100vw)', height: '100vh', background: 'var(--bg-primary)',
         boxShadow: isCartOpen ? '-10px 0 30px rgba(0,0,0,0.3)' : 'none', zIndex: 4000, transition: '0.4s cubic-bezier(0.4, 0, 0.2, 1)',
         transform: isCartOpen ? 'translateX(0)' : 'translateX(100%)',
         display: 'flex', flexDirection: 'column', color: 'var(--text-primary)'

@@ -7,10 +7,10 @@ import { useCMS } from '../../context/CMSContext';
 const Footer = () => {
   const { cmsData } = useCMS();
   const brands = cmsData.brands || [
-    { name: 'MG', logo: '/assets/brands/MG_Logo.png' },
-    { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.png' },
-    { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.png' },
-    { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.png' }
+    { name: 'MG', logo: '/assets/brands/MG_Logo.webp' },
+    { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.webp' },
+    { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.webp' },
+    { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.webp' }
   ];
 
   const getImageUrl = (path: string) => {
@@ -88,10 +88,6 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="bottom-content">
           <p>© 2026 DIWA Internationale. Tous droits réservés.</p>
-          <div className="bottom-links">
-            <a href="#">Mentions Légales</a>
-            <a href="#">Politique de Confidentialité</a>
-          </div>
         </div>
       </div>
 

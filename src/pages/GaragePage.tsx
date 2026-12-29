@@ -243,7 +243,7 @@ const GaragePage = () => {
         tag="Service Après-Vente"
         titleWords={['Expertise', 'Technique', 'Elite']}
         subtitle="Diagnostiquez votre besoin et réservez l'excellence technique en quelques clics."
-        bgImage="/paralax1.png"
+        bgImage="/paralax1.webp"
         height="60vh"
       />
 

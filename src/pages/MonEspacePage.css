@@ -127,7 +127,7 @@
 }
 .profile-top-bg {
     height: 120px;
-    background: url('/ChevroletTahoeExécutif.png') center/cover;
+    background: url('/ChevroletTahoeExécutif.webp') center/cover;
     position: relative;
 }
 .profile-top-bg::after {

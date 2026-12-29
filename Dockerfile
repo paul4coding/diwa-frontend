@@ -7,6 +7,9 @@ COPY . .
 # VITE_API_URL est passé depuis docker-compose (build arg)
 ARG VITE_API_URL=http://localhost:8181
 ENV VITE_API_URL=${VITE_API_URL}
+# Lien de connexion Bon Plan (vide = page Bons plans sans offres)
+ARG VITE_BONPLAN_URL=
+ENV VITE_BONPLAN_URL=${VITE_BONPLAN_URL}
 RUN npm run build:docker
 
 # Stage 2: Serve

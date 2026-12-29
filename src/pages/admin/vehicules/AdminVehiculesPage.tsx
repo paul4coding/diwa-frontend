@@ -5,7 +5,6 @@ import Badge from '../../../components/ui/Badge';
 import { 
   Plus, 
   Search, 
-  Filter, 
   Edit3, 
   Trash2, 
   Eye, 
@@ -51,6 +50,7 @@ const AdminVehiculesPage = () => {
   const [selectedVehicule, setSelectedVehicule] = useState<Vehicule | null>(null);
   const [viewingVehicule, setViewingVehicule] = useState<Vehicule | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [marqueFilter, setMarqueFilter] = useState('');
 
   const fetchVehicules = async () => {
     setLoading(true);
@@ -94,8 +94,8 @@ const AdminVehiculesPage = () => {
   };
 
   const filteredVehicules = vehicules.filter(v => 
-    v.modele.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    v.marque.toLowerCase().includes(searchTerm.toLowerCase())
+    (!marqueFilter || v.marque === marqueFilter) &&
+    `${v.modele} ${v.marque}`.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -114,7 +114,10 @@ const AdminVehiculesPage = () => {
         </div>
         
         <div className="header-buttons" style={{ display: 'flex', gap: '12px' }}>
-          <Button variant="outline" icon={<Filter size={18} />}>Filtres</Button>
+          <select value={marqueFilter} onChange={e => setMarqueFilter(e.target.value)} aria-label="Filtrer par marque" style={{ padding: '0 12px', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white' }}>
+            <option value="">Toutes les marques</option>
+            {[...new Set(vehicules.map(v => v.marque))].map(m => <option key={m} value={m}>{m}</option>)}
+          </select>
           <Button variant="primary" icon={<Plus size={18} />} onClick={handleCreate}>Ajouter un véhicule</Button>
         </div>
       </div>

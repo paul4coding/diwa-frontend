@@ -126,6 +126,25 @@ const AdminSavPage = () => {
     } catch (err) { console.error(err); }
   };
 
+  const [openTicketId, setOpenTicketId] = useState<number | null>(null);
+  const [comment, setComment] = useState('');
+  const handleAddComment = async (ticketId: number) => {
+    if (!comment.trim()) return;
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:8181'}/api/sav/tickets/${ticketId}/commentaires`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
+        body: new URLSearchParams({ message: comment.trim() })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setComment('');
+      fetchData();
+    } catch (err) {
+      console.error(err);
+      alert("Le message n'a pas pu être envoyé.");
+    }
+  };
+
   const handleDelete = async (id: number) => {
     if (!window.confirm("Êtes-vous sûr de vouloir supprimer définitivement ce ticket ?")) return;
     try {
@@ -356,8 +375,23 @@ const AdminSavPage = () => {
 
                    <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid #f1f5f9', paddingTop: '16px' }}>
                       {ticket.statut === 'EN_COURS' && <Button size="sm" variant="outline" fullWidth icon={<CheckCircle2 size={14}/>} onClick={() => handleStatusChange(ticket.id, 'RESOLU')}>Résoudre</Button>}
-                      <Button size="sm" variant="outline" icon={<MessageSquare size={14}/>}>Détails & Chat</Button>
+                      <Button size="sm" variant="outline" icon={<MessageSquare size={14}/>} onClick={() => { setComment(''); setOpenTicketId(openTicketId === ticket.id ? null : ticket.id); }}>Détails & Chat</Button>
                    </div>
+                   {openTicketId === ticket.id && (
+                     <div style={{ marginTop: '16px', fontSize: '0.85rem' }}>
+                       {(ticket.commentaires ?? []).length === 0 && <p style={{ color: '#64748b' }}>Aucun message.</p>}
+                       {(ticket.commentaires ?? []).map((c: any, i: number) => (
+                         <div key={i} style={{ padding: '10px', background: '#f8fafc', borderRadius: '8px', marginBottom: '8px' }}>
+                           <strong>{c.auteur}</strong> <span style={{ color: '#64748b' }}>{c.dateCommentaire && new Date(c.dateCommentaire).toLocaleString('fr-FR')}</span>
+                           <div>{c.message}</div>
+                         </div>
+                       ))}
+                       <form style={{ display: 'flex', gap: '8px' }} onSubmit={e => { e.preventDefault(); handleAddComment(ticket.id); }}>
+                         <input value={comment} onChange={e => setComment(e.target.value)} placeholder="Votre message..." style={{ flex: 1, minWidth: 0, padding: '8px', borderRadius: '8px', border: '1px solid #e2e8f0' }} />
+                         <Button size="sm" type="submit">Envoyer</Button>
+                       </form>
+                     </div>
+                   )}
                 </div>
              </Card>
            </div>

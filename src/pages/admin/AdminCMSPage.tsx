@@ -48,13 +48,13 @@ const AdminCMSPage = () => {
 
   const [cmsData, setCmsData] = useState<any>({
     hero: [
-      { id: 1, image: '/MGRX8.png', title: "MG RX8 : Dominez la Route", subtitle: "L'élégance SUV et la puissance réunies." },
-      { id: 2, image: '/chevrolet.png', title: "Chevrolet Equinox", subtitle: "Confort Urbain et Technologie." }
+      { id: 1, image: '/MGRX8.webp', title: "MG RX8 : Dominez la Route", subtitle: "L'élégance SUV et la puissance réunies." },
+      { id: 2, image: '/chevrolet.webp', title: "Chevrolet Equinox", subtitle: "Confort Urbain et Technologie." }
     ],
     services: [
       { title: "Véhicules Neufs", desc: "Découvrez nos modèles MG, ISUZU, CHEVROLET et BAIC.", image: "/hero-1.jpg" },
       { title: "Modifier ma voiture", desc: "Personnalisez votre véhicule en temps réel avec nos options.", image: "/hero-2.avif" },
-      { title: "Garage & SAV", desc: "Réservez vos entretiens et réparations facilement en ligne.", image: "/sav-bg.jpg" }
+      { title: "Garage & SAV", desc: "Réservez vos entretiens et réparations facilement en ligne.", image: "/sav-bg.webp" }
     ],
     footer: {
       address: '2556, Boulevard de la paix, Tokoin Aéroport - 08 BP 8535, Lomé-Togo',
@@ -75,12 +75,12 @@ const AdminCMSPage = () => {
         { label: 'Années d\'Expérience', value: '20+' }
       ]
     },
-    products: { title: 'Pièces & Accessoires', subtitle: 'Le meilleur pour votre moteur', bgImage: '/ribbon.png' },
+    products: { title: 'Pièces & Accessoires', subtitle: 'Le meilleur pour votre moteur', bgImage: '/ribbon.webp' },
     appointment: { 
       title: "PRENEZ RENDEZ-VOUS", 
       desc: "Réservez votre entretien en ligne dans le confort de votre foyer. Offrez à votre véhicule les meilleurs soins grâce à nos experts DIWA Elite.", 
       bgImage: '/paralaxPrenezRendezVous.webp', 
-      sideImage: '/mechanic.jpg' 
+      sideImage: '/mechanic.webp' 
     },
     configurator: { 
       title: "Créez votre véhicule idéal", 
@@ -91,10 +91,10 @@ const AdminCMSPage = () => {
       { name: "Marc L.", role: "Entrepreneur", quote: "Le service après-vente est exceptionnel.", avatar: "/assets/profiles/profil2.avif" }
     ],
     brands: [
-      { name: 'MG', logo: '/assets/brands/MG_Logo.png' },
-      { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.png' },
-      { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.png' },
-      { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.png' }
+      { name: 'MG', logo: '/assets/brands/MG_Logo.webp' },
+      { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.webp' },
+      { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.webp' },
+      { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.webp' }
     ]
   });
 

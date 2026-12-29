@@ -10,30 +10,28 @@ import LoadingDots from '../components/common/LoadingDots';
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8181';
 
 const getImageUrl = (path: string | null) => {
-    if (!path) return '/placeholder-car.jpg';
+    if (!path) return '/placeholder-car.svg';
     if (path.startsWith('http')) return path;
     if (path.startsWith('/')) return path;
     return `${BASE_URL}/uploads/${path}`;
 };
 
 const VehiclesListPage = () => {
-    const [searchParams] = useSearchParams();
-    const brandParam = searchParams.get('brand');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeBrand = searchParams.get('brand')?.toUpperCase() || 'ALL';
     
     const [vehicles, setVehicles] = useState<any[]>([]);
-    const [filteredVehicles, setFilteredVehicles] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const [activeBrand, setActiveBrand] = useState(brandParam?.toUpperCase() || 'ALL');
     const [likedIds, setLikedIds] = useState<number[]>([]);
     const [showAuthModal, setShowAuthModal] = useState(false);
     const { isAuthenticated } = useAuth();
 
     const brands = [
         { name: 'ALL', logo: null },
-        { name: 'MG', logo: '/assets/brands/MG_Logo.png' },
-        { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.png' },
-        { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.png' },
-        { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.png' }
+        { name: 'MG', logo: '/assets/brands/MG_Logo.webp' },
+        { name: 'BAIC', logo: '/assets/brands/BAIC_Logo.webp' },
+        { name: 'ISUZU', logo: '/assets/brands/ISUZU_Logo.webp' },
+        { name: 'CHEVROLET', logo: '/assets/brands/CHEVROLET_Logo.webp' }
     ];
 
     useEffect(() => {
@@ -45,7 +43,6 @@ const VehiclesListPage = () => {
                 const vResponse = await axiosInstance.get('/api/v1/vehicules/all');
                 if (vResponse.data.statut === 200) {
                     setVehicles(vResponse.data.data);
-                    setFilteredVehicles(vResponse.data.data);
                 }
             } catch (err) {
                 console.error("Erreur chargement véhicules:", err);
@@ -99,21 +96,20 @@ const VehiclesListPage = () => {
         }
     };
 
+    const filteredVehicles = activeBrand === 'ALL'
+        ? vehicles
+        : vehicles.filter(v => v.marque.toUpperCase() === activeBrand);
+
     const filterByBrand = (brand: string) => {
-        setActiveBrand(brand);
-        if (brand === 'ALL') {
-            setFilteredVehicles(vehicles);
-        } else {
-            setFilteredVehicles(vehicles.filter(v => v.marque.toUpperCase() === brand));
-        }
+        setSearchParams(brand === 'ALL' ? {} : { brand }, { replace: true, preventScrollReset: true });
     };
 
     const getParallaxImage = (brand: string) => {
         switch (brand) {
-            case 'ISUZU': return '/paralax-ISUZU.png';
-            case 'MG': return '/paralax1.png'; // Ou MG5.png selon votre préférence
+            case 'ISUZU': return '/paralax-ISUZU.webp';
+            case 'MG': return '/paralax1.webp'; // Ou MG5.png selon votre préférence
             case 'BAIC': return '/baic-bj80.webp';
-            case 'CHEVROLET': return '/chevrolet.png';
+            case 'CHEVROLET': return '/chevrolet.webp';
             default: return '/paralaxCarlist.jpeg';
         }
     };
@@ -187,6 +183,7 @@ const VehiclesListPage = () => {
                     </div>
                 ) : (
                     <div className="vehicle-premium-grid">
+                        {filteredVehicles.length === 0 && <p>Aucun véhicule disponible pour le moment.</p>}
                         {filteredVehicles.map((vh) => (
                             <div key={vh.id} className="vehicle-grid-item" style={{ position: 'relative' }}>
                                 <button

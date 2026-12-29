@@ -106,7 +106,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       <div style={{
         position: 'absolute',
         inset: 0,
-        backgroundImage: 'url(/for.png)',
+        backgroundImage: 'url(/for.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         filter: 'brightness(0.12)',
@@ -218,7 +218,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
           /* width W → displayed image height = W × 0.667 → clip at W × 0.333 shows top half  */
           width:  'clamp(640px, 68vw, 920px)',
           height: 'clamp(213px, 22.7vw, 307px)',  /* = width × 0.333 */
-          backgroundImage: 'url(/MGRX8.png)',
+          backgroundImage: 'url(/MGRX8.webp)',
           backgroundSize:     '100% auto',
           backgroundPosition: 'top center',
           backgroundRepeat:   'no-repeat',
